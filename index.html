@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Anniversary ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            overflow: hidden;
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle,
+                    #2b0033,
+                    #120012,
+                    #000);
+
+            animation:
+                backgroundMove 10s infinite alternate;
+
+            font-family: Arial;
+
+            color: white;
+        }
+
+        /* 🌈 Animated Background */
+
+        @keyframes backgroundMove {
+
+            0% {
+                background:
+                    radial-gradient(circle,
+                        #2b0033,
+                        #120012,
+                        #000);
+            }
+
+            100% {
+                background:
+                    radial-gradient(circle,
+                        #33001a,
+                        #000814,
+                        #000);
+            }
+
+        }
+
+        /* 🌌 Moving Background */
+
+        body::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 200%;
+            height: 200%;
+
+            background:
+                radial-gradient(rgba(255, 255, 255, 0.06) 1px,
+                    transparent 1px);
+
+            background-size: 50px 50px;
+
+            animation: bgMove 30s linear infinite;
+        }
+
+        @keyframes bgMove {
+
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(-200px, -200px);
+            }
+
+        }
+
+        /* ✉️ Envelope */
+
+        .envelope-container {
+
+            position: absolute;
+
+            z-index: 5;
+
+            text-align: center;
+
+            cursor: pointer;
+        }
+
+        .envelope {
+
+            position: relative;
+
+            width: 260px;
+            height: 180px;
+
+            background: #ff4d88;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 0 40px rgba(255, 0, 128, 0.5);
+        }
+
+        .top {
+
+            position: absolute;
+
+            top: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+
+            border-top: 90px solid #ff66a3;
+
+            transform-origin: top;
+
+            transition: 1s;
+        }
+
+        .letter {
+
+            position: absolute;
+
+            width: 220px;
+            height: 140px;
+
+            background: white;
+
+            left: 20px;
+            top: 20px;
+
+            border-radius: 10px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 50px;
+
+            transition: 1s;
+        }
+
+        .open-text {
+
+            margin-top: 20px;
+
+            font-size: 28px;
+
+            color: white;
+
+            animation:
+                glow 2s infinite alternate;
+        }
+
+        /* 💖 Main Content */
+
+        #mainContent {
+
+            opacity: 0;
+
+            transition: 2s;
+        }
+
+        /* 💖 Cards */
+
+        .card {
+
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%) scale(0.9);
+
+            width: 90%;
+
+            max-width: 700px;
+
+            padding: 40px;
+
+            border-radius: 35px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(18px);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.15);
+
+            box-shadow:
+                0 0 30px rgba(255, 0, 128, 0.3);
+
+            text-align: center;
+
+            opacity: 0;
+
+            transition: 1s;
+        }
+
+        .card.active {
+
+            opacity: 1;
+
+            transform:
+                translate(-50%, -50%) scale(1);
+
+        }
+
+        /* ❤️ Title */
+
+        h1 {
+
+            font-size: 60px;
+
+            margin-bottom: 25px;
+
+            animation:
+                glow 2s infinite alternate,
+                float 4s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            from {
+
+                text-shadow:
+                    0 0 15px pink,
+                    0 0 30px hotpink;
+
+            }
+
+            to {
+
+                text-shadow:
+                    0 0 30px red,
+                    0 0 60px hotpink,
+                    0 0 100px pink;
+
+            }
+
+        }
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+
+        }
+
+        /* ✨ Text */
+
+        p {
+
+            font-size: 24px;
+
+            line-height: 1.8;
+        }
+
+        /* 💖 Hearts */
+
+        .heart {
+
+            position: absolute;
+
+            pointer-events: none;
+
+            animation: rise linear forwards;
+        }
+
+        @keyframes rise {
+
+            from {
+
+                transform:
+                    translateY(100vh) scale(0.5) rotate(0deg);
+
+                opacity: 1;
+            }
+
+            to {
+
+                transform:
+                    translateY(-120vh) scale(2) rotate(360deg);
+
+                opacity: 0;
+            }
+
+        }
+
+        /* ✨ Mouse Glow */
+
+        #cursorGlow {
+
+            position: fixed;
+
+            width: 250px;
+            height: 250px;
+
+            background:
+                radial-gradient(rgba(255, 0, 128, 0.2),
+                    transparent);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            transform:
+                translate(-50%, -50%);
+
+            z-index: 0;
+        }
+
+        /* 📱 Mobile Responsive */
+
+        @media(max-width:768px) {
+
+            h1 {
+                font-size: 40px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="cursorGlow"></div>
+
+    <!-- ✉️ Envelope -->
+
+    <div class="envelope-container" onclick="openLetter()">
+
+        <div class="envelope">
+
+            <div class="top"></div>
+
+            <div class="letter">
+
+                ❤️
+
+            </div>
+
+        </div>
+
+        <p class="open-text">
+            Open This ✨
+        </p>
+
+    </div>
+
+    <!-- 💖 Main Content -->
+
+    <div id="mainContent">
+
+        <!-- 💖 CARD 1 -->
+
+        <div class="card active">
+
+            <h1 id="typing"></h1>
+
+            <p>
+
+                To the best Mom & Dad ✨<br><br>
+
+                Thank you for every sacrifice,
+                every lesson,
+                and every smile.<br><br>
+
+                I am lucky to have you both ❤️
+
+            </p>
+
+        </div>
+
+        <!-- 💖 CARD 2 -->
+
+        <div class="card">
+
+            <h1>✨</h1>
+
+            <p>
+
+                Every love story is beautiful,<br>
+                but yours is my favorite ❤️
+
+            </p>
+
+        </div>
+
+        <!-- 💖 CARD 3 -->
+
+        <div class="card">
+
+            <h1>💖</h1>
+
+            <p>
+
+                Through every challenge,<br>
+                every laugh and every moment...<br><br>
+
+                You both stayed together ✨
+
+            </p>
+
+        </div>
+
+        <!-- 💖 CARD 4 -->
+
+        <div class="card">
+
+            <h1>🌸</h1>
+
+            <p>
+
+                Home is not a place...<br><br>
+
+                It's both of you ❤️
+
+            </p>
+
+        </div>
+
+        <!-- 💖 CARD 5 -->
+
+        <div class="card">
+
+            <h1>❤️</h1>
+
+            <p>
+
+                Happy Anniversary ❤️<br><br>
+
+                Wishing you many more years
+                of happiness and love ✨
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ✉️ Open Envelope */
+
+        function openLetter() {
+
+            document
+                .querySelector(".top")
+                .style.transform =
+                "rotateX(180deg)";
+
+            document
+                .querySelector(".letter")
+                .style.transform =
+                "translateY(-120px)";
+
+            setTimeout(() => {
+
+                document
+                    .querySelector(".envelope-container")
+                    .style.display = "none";
+
+                document
+                    .getElementById("mainContent")
+                    .style.opacity = "1";
+
+            }, 1500);
+
+        }
+
+        /* 🎬 Typing Effect */
+
+        const text =
+            "Happy Anniversary ❤️";
+
+        let i = 0;
+
+        function typeText() {
+
+            if (i < text.length) {
+
+                document
+                    .getElementById("typing")
+                    .innerHTML += text.charAt(i);
+
+                i++;
+
+                setTimeout(typeText, 120);
+
+            }
+
+        }
+
+        typeText();
+
+        /* 🎬 Slide System */
+
+        const cards =
+            document.querySelectorAll(".card");
+
+        let current = 0;
+
+        function nextCard() {
+
+            cards[current]
+                .classList.remove("active");
+
+            current =
+                (current + 1) % cards.length;
+
+            cards[current]
+                .classList.add("active");
+
+        }
+
+        /* 👆 Click For Next Slide */
+
+        document.addEventListener(
+            "click",
+
+            () => {
+
+                if (
+                    document
+                        .getElementById("mainContent")
+                        .style.opacity == "1"
+                ) {
+
+                    nextCard();
+
+                }
+
+            });
+
+        /* 💖 Floating Hearts */
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.classList.add("heart");
+
+            const emojis =
+                ["💖", "❤️", "💕", "💘", "✨"];
+
+            heart.innerHTML =
+                emojis[
+                Math.floor(
+                    Math.random() *
+                    emojis.length
+                )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                Math.random() * 35 + 20 + "px";
+
+            heart.style.animationDuration =
+                Math.random() * 3 + 4 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+
+        }
+
+        setInterval(createHeart, 180);
+
+        /* ✨ Mouse Glow Effect */
+
+        document.addEventListener(
+            "mousemove",
+
+            e => {
+
+                const glow =
+                    document.getElementById(
+                        "cursorGlow");
+
+                glow.style.left =
+                    e.clientX + "px";
+
+                glow.style.top =
+                    e.clientY + "px";
+
+            });
+
+    </script>
+
+</body>
+
+</html>
